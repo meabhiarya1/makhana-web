@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { bowl, fatInBowl, reasons } from '../site.js'
+import { useLang } from '../lang.jsx'
+import { nutrition } from '../site.js'
 import { reducedMotion } from '../spin.js'
 
 // True once the element has scrolled into view.
@@ -32,44 +33,42 @@ function CountUp({ to, run }) {
 }
 
 export default function Why() {
+  const { why } = useLang().t
   const [numbers, numbersSeen] = useSeen()
   const [chart, chartSeen] = useSeen()
-  const most = Math.max(...fatInBowl.map((f) => f.grams))
+  const most = Math.max(...why.bars.map((f) => f.grams))
 
   return (
     <section id="why">
       <div className="macro">
         <div className="wrap" ref={numbers}>
-          <h2>Why makhana?</h2>
-          <p>Because a full 30 g bowl of plain makhana comes to just this much.</p>
+          <h2>{why.title}</h2>
+          <p>{why.text}</p>
           <dl>
-            {bowl.map((b) => (
-              <div key={b.label}>
-                <dt>{b.label}</dt>
-                <dd>{b.under ? `<${b.value}` : <CountUp to={b.value} run={numbersSeen} />}<small> {b.unit}</small></dd>
-              </div>
-            ))}
+            <div><dt>{why.energy}</dt><dd><CountUp to={nutrition.kcal} run={numbersSeen} /><small> {why.kcal}</small></dd></div>
+            <div><dt>{why.protein}</dt><dd><CountUp to={nutrition.protein} run={numbersSeen} /><small> {why.g}</small></dd></div>
+            <div><dt>{why.fat}</dt><dd>{`<${nutrition.fatUnder}`}<small> {why.g}</small></dd></div>
           </dl>
         </div>
       </div>
       <div className="band ivory">
         <div className="wrap why">
           <div className={`chart ${chartSeen ? 'seen' : ''}`} ref={chart}>
-            <h3>Fat in a 30 g bowl</h3>
+            <h3>{why.chart}</h3>
             <ul>
-              {fatInBowl.map((f) => (
-                <li key={f.name} className={f.ours ? 'ours' : ''}>
+              {why.bars.map((f, i) => (
+                <li key={i} className={f.ours ? 'ours' : ''}>
                   <span>{f.name}</span><b>{f.text}</b>
                   <i aria-hidden="true"><em style={{ width: `${Math.max((f.grams / most) * 100, 1.2)}%` }} /></i>
                 </li>
               ))}
             </ul>
-            <p>Peanuts have more fat, and more protein too. If you roast makhana in ghee, count the ghee: one teaspoon adds about 5 g of fat.</p>
+            <p>{why.note}</p>
           </div>
           <ul className="reasons">
-            {reasons.map((r) => <li key={r.title}><h3>{r.title}</h3><p>{r.text}</p></li>)}
+            {why.reasons.map((r, i) => <li key={i}><h3>{r.title}</h3><p>{r.text}</p></li>)}
           </ul>
-          <p className="fine">Typical published values for plain makhana, chips and dry roasted peanuts. The label on your pack is the final word. Makhana is a food, not a medicine, so please ask your doctor if you follow a special diet.</p>
+          <p className="fine">{why.fine}</p>
         </div>
       </div>
     </section>

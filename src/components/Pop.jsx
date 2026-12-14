@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
+import { useLang } from '../lang.jsx'
 import { drawPuff, getSeed, getSheets, reducedMotion, runCanvas } from '../spin.js'
 
 const MAX_PUFFS = 46
 
 export default function Pop() {
+  const t = useLang().t.pop
   const canvas = useRef(null)
   const pop = useRef(() => {})
   const [count, setCount] = useState(0)
@@ -87,11 +89,11 @@ export default function Pop() {
   return (
     <section className="pop" id="pop">
       <div className="wrap">
-        <h2>Pop one yourself</h2>
-        <p>Tap the hot pan and a seed turns into makhana.</p>
+        <h2>{t.title}</h2>
+        <p>{t.text}</p>
         <div className="row">
-          <button type="button" className="btn" onClick={() => pop.current()}>Pop a seed</button>
-          <span role="status">{count > 0 && `You popped ${count} makhana`}</span>
+          <button type="button" className="btn" onClick={() => pop.current()}>{t.button}</button>
+          <span role="status">{count > 0 && t.count(count)}</span>
         </div>
       </div>
       <canvas ref={canvas} aria-hidden="true" onPointerDown={(e) => pop.current(e.nativeEvent.offsetX)} />

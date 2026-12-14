@@ -20,10 +20,19 @@ Copy `.env.example` to `.env` and fill in `VITE_WHATSAPP_NUMBER` and `VITE_EMAIL
 
 ## Change content
 
-Products, prices, farmer stories, recipes and questions are in `src/site.js`.
+- `src/site.js`: products, sizes, prices and nutrition numbers. Change them once and both languages follow.
+- `src/text/en.js`: all English wording.
+- `src/text/hi.js`: all Hindi wording, in the same order. When you change a line in one, change it in the other.
 
-- `prices`: rupees per pack. While a price is `null`, the site shows "Price on WhatsApp". When every item in an order has a price, the order shows a total.
-- `farmers`: empty for now. Add real names, quotes and photos and the cards appear on the site.
+`prices` are rupees per pack. While a price is `null`, the site shows "Price on WhatsApp". When every item in an order has a price, the order shows a total.
+
+`farmers.people` is empty in both text files. Add real names, quotes and photos and the cards appear on the site.
+
+## Languages
+
+The EN / हिन्दी switch in the header changes the whole page and the WhatsApp messages. The site remembers each visitor's choice. On a first visit it opens in Hindi if the phone or browser is set to Hindi, otherwise in English.
+
+To share the Hindi site directly, add `?lang=hi` to the address. Use `?lang=en` for English.
 
 ## Pictures
 
@@ -34,6 +43,7 @@ All files are in `public/img`. Replace a file with one of the same name to chang
 - [ ] Real WhatsApp number and email in `.env`
 - [ ] Real sizes, pack weights and prices
 - [ ] FSSAI licence number, business address, email
+- [ ] Hindi wording read once by someone who sells makhana in Hindi
 - [ ] Nutrition values from your own lab report or pack label
 - [ ] Photos of the real packs and, with their permission, your farmers
 - [ ] Domain name, and the full address of `share.jpg` in `index.html` so link previews show a picture

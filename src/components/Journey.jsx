@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { steps } from '../site.js'
+import { useLang } from '../lang.jsx'
 
 export default function Journey() {
+  const { title, steps } = useLang().t.journey
   const [active, setActive] = useState(0)
   const list = useRef(null)
 
@@ -21,7 +22,7 @@ export default function Journey() {
           {steps.map((s, i) => <img key={s.img} src={`./img/${s.img}.webp`} alt="" className={i === active ? 'on' : ''} loading="lazy" />)}
         </div>
         <div>
-          <h2>From black seed to white puff</h2>
+          <h2>{title}</h2>
           <ol ref={list}>
             {steps.map((s, i) => (
               <li key={s.img} data-i={i} className={i === active ? 'on' : ''}>

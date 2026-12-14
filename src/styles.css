@@ -4,6 +4,10 @@
 @font-face { font-family: Poppins; font-weight: 500; src: url(/fonts/poppins-500-ext.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
 @font-face { font-family: Poppins; font-weight: 600; src: url(/fonts/poppins-600.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: Poppins; font-weight: 600; src: url(/fonts/poppins-600-ext.woff2) format('woff2'); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+/* Hindi letters. Browsers fetch these only when the page shows Hindi. */
+@font-face { font-family: Poppins; font-weight: 400; src: url(/fonts/poppins-400-hindi.woff2) format('woff2'); font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: Poppins; font-weight: 500; src: url(/fonts/poppins-500-hindi.woff2) format('woff2'); font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: Poppins; font-weight: 600; src: url(/fonts/poppins-600-hindi.woff2) format('woff2'); font-display: swap; unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF; }
 
 /* Colours are taken from the logo: gold foil, ivory centre, espresso lettering. */
 :root {
@@ -24,6 +28,10 @@ h1 { font-size: clamp(36px, 4.5vw, 66px); line-height: 1.1; letter-spacing: -.03
 h2 { font-size: clamp(28px, 3.2vw, 44px); }
 h3 { font-size: 23px; }
 b { font-weight: 600; }
+/* Hindi has marks above and below the line, so it needs more height and no squeezing */
+:root:lang(hi) :is(h1, h2, h3) { line-height: 1.4; letter-spacing: 0; }
+:root:lang(hi) :is(.macro dt, .ruler strong, .farm dt, .lead, .brand, summary, .btn) { letter-spacing: 0; line-height: 1.5; }
+:root:lang(hi) h1 { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.32; }
 a { color: inherit; }
 button, input, select { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--gold-deep); outline-offset: 3px; }
@@ -51,14 +59,17 @@ button, input, select { font: inherit; color: inherit; }
 .btn.wide { width: 100%; }
 
 /* Header */
-.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 12px max(5vw, 18px); color: var(--ivory); transition: background-color .25s; }
+.top { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: clamp(16px, 1.7vw, 28px); padding: 12px max(5vw, 18px); color: var(--ivory); transition: background-color .25s; }
 .top.solid { background: var(--espresso); }
 .brand { display: flex; align-items: center; gap: 14px; margin-right: auto; text-decoration: none; font-size: 17px; font-weight: 600; letter-spacing: -.01em; }
 .brand img { height: 52px; width: auto; }
-.top nav { display: flex; gap: clamp(16px, 1.7vw, 26px); font-size: clamp(15px, 1.1vw, 16px); white-space: nowrap; }
-.brand span, .top .btn { white-space: nowrap; }
+.top nav { display: flex; gap: clamp(15px, 4.2vw - 37px, 26px); font-size: clamp(15px, 1.1vw, 16px); white-space: nowrap; }
+.brand, .lang, .top .btn { flex: none; white-space: nowrap; }
 .top nav a { padding: 10px 0; text-decoration: none; border-bottom: 1.5px solid transparent; }
 .top nav a:hover { border-color: var(--gold); }
+.lang { display: flex; padding: 3px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px rgb(240 203 116 / .6); }
+.lang button { min-width: 40px; min-height: 38px; padding: 4px 12px; border: 0; border-radius: 99px; background: none; font-size: 15px; font-weight: 500; line-height: 1.5; cursor: pointer; }
+.lang button[aria-pressed='true'] { background: var(--gold-hi); color: #2a160d; font-weight: 600; }
 .burger { display: none; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; place-items: center; }
 
 /* Hero */
@@ -224,7 +235,7 @@ dialog::backdrop { background: rgb(18 8 3 / .72); }
 .sheet li div:first-child { display: grid; }
 .x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; align-self: center; }
 
-@media (max-width: 1240px) {
+@media (max-width: 1270px) {
   .burger { display: grid; }
   .top { gap: 12px; }
   .top nav { display: none; position: absolute; inset: 100% 0 auto; flex-direction: column; gap: 0; padding: 8px max(5vw, 18px) 24px; background: var(--espresso); }
@@ -261,8 +272,12 @@ dialog::backdrop { background: rgb(18 8 3 / .72); }
   .journey li { min-height: 0; padding: 0; border: 0; }
   .journey li img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
 }
-@media (max-width: 600px) {
+@media (max-width: 700px) {
   .brand span { display: none; }
+}
+@media (max-width: 600px) {
+  .chat span { display: none; }
+  .btn.chat { width: 44px; padding: 0; }
   .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 20px; }
   .reach { grid-column: 1 / -1; }
   .reach .btn { width: 100%; }

@@ -1,12 +1,13 @@
-import { recipes } from '../site.js'
+import { useLang } from '../lang.jsx'
 
 export default function Kitchen() {
+  const { title, text, recipes } = useLang().t.kitchen
   return (
     <section className="band ivory" id="kitchen">
       <div className="wrap">
         <div className="head">
-          <h2>Four ways to finish a pack</h2>
-          <p>Makhana tastes mild, so it takes on whatever you cook it with.</p>
+          <h2>{title}</h2>
+          <p>{text}</p>
         </div>
         <div className="recipes">
           {recipes.map((r) => (

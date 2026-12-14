@@ -4,8 +4,6 @@ import { contact } from './site.js'
 export const waLink = (text) =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(text)}`
 
-export const hello = 'Namaste AKT, I would like to know more about your makhana.'
-
 export const rupees = (n) => '₹' + n.toLocaleString('en-IN')
 
 export function orderTotal(items) {
@@ -13,16 +11,29 @@ export function orderTotal(items) {
   return items.reduce((sum, i) => sum + i.price * i.qty, 0)
 }
 
-export function orderText(items, { name, pin }) {
+// t is the wording of the language the customer is reading, so the message matches the page.
+export function orderText(t, items, { name, pin }) {
+  const m = t.message
   const total = orderTotal(items)
   return [
-    'Namaste AKT, I would like to order:',
+    m.order,
     '',
-    ...items.map((i) => `• ${i.name} (${i.suta}), ${i.pack} x ${i.qty}${i.price != null ? ` = ${rupees(i.price * i.qty)}` : ''}`),
+    ...items.map((i) => `• ${t.products[i.id].name} (${t.products[i.id].suta}), ${t.pack(i.pack)} x ${i.qty}${i.price != null ? ` = ${rupees(i.price * i.qty)}` : ''}`),
     '',
-    total != null ? `Total: ${rupees(total)} + delivery` : null,
-    name.trim() ? `Name: ${name.trim()}` : null,
-    pin.trim() ? `PIN code: ${pin.trim()}` : null,
-    total == null ? 'Please share the price and delivery charge.' : null,
+    total != null ? m.total(rupees(total)) : null,
+    name.trim() ? `${m.name}: ${name.trim()}` : null,
+    pin.trim() ? `${m.pin}: ${pin.trim()}` : null,
+    total == null ? m.askPrice : null,
+  ].filter((line) => line != null).join('\n')
+}
+
+export function bulkText(t, { qty, use, city }) {
+  const m = t.message
+  return [
+    m.bulk,
+    `${m.qty}: ${t.bulk.quantities[qty]}`,
+    `${m.use}: ${t.bulk.uses[use]}`,
+    city.trim() ? `${m.city}: ${city.trim()}` : null,
+    m.askRate,
   ].filter((line) => line != null).join('\n')
 }

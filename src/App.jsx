@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
 import Shop from './components/Shop.jsx'
@@ -14,6 +14,11 @@ import OrderBar from './components/OrderBar.jsx'
 export default function App() {
   const [items, setItems] = useState([])
 
+  // Links such as /?lang=hi#kitchen: the section exists only after the page is drawn, so go to it now.
+  useEffect(() => {
+    if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   const setQty = (key, qty) =>
     setItems((list) => (qty < 1 ? list.filter((i) => i.key !== key) : list.map((i) => (i.key === key ? { ...i, qty: Math.min(qty, 99) } : i))))
 
@@ -22,7 +27,7 @@ export default function App() {
     setItems((list) =>
       list.some((i) => i.key === key)
         ? list.map((i) => (i.key === key ? { ...i, qty: Math.min(i.qty + qty, 99) } : i))
-        : [...list, { key, name: product.name, suta: product.suta, pack, qty, price: product.prices[pack] }],
+        : [...list, { key, id: product.id, pack, qty, price: product.prices[pack] }],
     )
   }
 
