@@ -10,6 +10,7 @@ import Pop from './components/Pop.jsx'
 import Kitchen from './components/Kitchen.jsx'
 import { Bulk, Faq, Footer } from './components/Sections.jsx'
 import OrderBar from './components/OrderBar.jsx'
+import Drop from './components/Drop.jsx'
 
 export default function App() {
   const [items, setItems] = useState([])
@@ -48,6 +49,7 @@ export default function App() {
       </main>
       <Footer />
       <OrderBar items={items} setQty={setQty} />
+      <Drop />
     </>
   )
 }
