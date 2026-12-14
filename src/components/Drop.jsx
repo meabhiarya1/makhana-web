@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { popSound } from '../sound.js'
 import { drawPuff, getSheets, reducedMotion, runCanvas } from '../spin.js'
 
 // How many makhana fall on a click. Set ONE_CLICK to 1 for a single makhana.
@@ -7,6 +8,10 @@ const BULK_CLICK = 110 // the "Bulk" link pours a bigger heap
 const REST = 0.7 // seconds they sit on the heading before it lets go
 const GRAVITY = 2300 // px per second, per second
 const FOOT = 1.05 // middle of a makhana to its lower edge, as a share of its radius
+
+// Fewer on small screens. The pour takes a little longer when there are more.
+const howMany = (count) => (count === 1 ? 1 : Math.round(count * Math.max(0.55, Math.min(window.innerWidth / 1300, 1))))
+const pourTime = (n) => (n === 1 ? 0 : 0.35 + n * 0.006) // seconds from the first makhana to the last
 
 // The first line of a heading: the makhana lands on top of these letters.
 function topOf(heading) {
@@ -36,9 +41,8 @@ function Fall({ from, heading, count, onEnd }) {
   useEffect(() => {
     const sheets = getSheets(), shadow = getShade()
     const wide = window.innerWidth
-    const n = count === 1 ? 1 : Math.round(count * Math.max(0.55, Math.min(wide / 1300, 1)))
+    const n = howMany(count), pour = pourTime(n)
     const size = count === 1 ? Math.max(22, Math.min(wide / 42, 35)) : Math.max(15, Math.min(wide / 52, 28))
-    const pour = n === 1 ? 0 : 0.35 + n * 0.006 // seconds from the first makhana to the last
     const first = topOf(heading)
     const above = first && first.y < from.y // the section is higher up the page
     const puffs = Array.from({ length: n }, (_, i) => ({
@@ -158,7 +162,10 @@ export default function Drop() {
       if (!heading) return
       // Taken now, because the phone menu closes on the same click.
       const box = link.getBoundingClientRect()
-      setFall({ id: e.timeStamp, heading, count: link.hash === '#bulk' ? BULK_CLICK : ONE_CLICK, from: { x: e.detail ? e.clientX : box.left + box.width / 2, y: box.top + box.height / 2 } })
+      const from = { x: e.detail ? e.clientX : box.left + box.width / 2, y: box.top + box.height / 2 }
+      const count = link.hash === '#bulk' ? BULK_CLICK : ONE_CLICK
+      popSound(howMany(count), from.x / window.innerWidth)
+      setFall({ id: e.timeStamp, heading, count, from })
     }
     document.addEventListener('click', onClick, true)
     return () => document.removeEventListener('click', onClick, true)

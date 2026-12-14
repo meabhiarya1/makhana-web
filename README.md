@@ -34,6 +34,11 @@ The EN / हिन्दी switch in the header changes the whole page and the 
 
 To share the Hindi site directly, add `?lang=hi` to the address. Use `?lang=en` for English.
 
+## Falling makhana and pop sound
+
+- `src/components/Drop.jsx`: `ONE_CLICK` and `BULK_CLICK` set how many makhana fall when a menu link is clicked.
+- `src/sound.js`: `VOLUME` sets how loud the pops are and `GAP` sets the time between them. The browser makes the sound, so there is no audio file. Nothing plays before a click, and the round button at the bottom left turns it off.
+
 ## Pictures
 
 All files are in `public/img`. Replace a file with one of the same name to change it. The bowl, packs, steps, recipes and the farmers video are 3D renders made for this demo. `emblem.webp`, `mark.svg` and `lotus.svg` come from the AKT logo.

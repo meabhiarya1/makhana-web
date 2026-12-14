@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '../lang.jsx'
+import { popSound } from '../sound.js'
 import { drawPuff, getSeed, getSheets, reducedMotion, runCanvas } from '../spin.js'
 
 const MAX_PUFFS = 46
@@ -29,7 +30,7 @@ export default function Pop() {
       s.ready = 0
       puffs.push(puff({ x: s.x, y: floor() - 20, vx: (Math.random() - 0.5) * 250, vy: -(H * 1.25 + Math.random() * H * 0.55), grow: 0.25, spin: (Math.random() - 0.5) * 2.4 }))
       for (let i = 0; i < 12; i++) { const a = -Math.PI * Math.random(), v = 90 + Math.random() * 270; bits.push({ x: s.x, y: floor() - 14, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, s: 1.5 + Math.random() * 3, gold: i % 3 === 0 }) }
-      if (byHand) setCount((c) => c + 1)
+      if (byHand) { popSound(1, s.x / W); setCount((c) => c + 1) }
     }
     // Nearest ready seed to the tap, or a random one from the button.
     pop.current = (x, byHand = true) => {

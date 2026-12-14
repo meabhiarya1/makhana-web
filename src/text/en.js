@@ -17,6 +17,8 @@ export default {
     links: { shop: 'Shop', why: 'Why makhana', sizes: 'Sizes', journey: 'How it is made', farmers: 'Farmers', kitchen: 'Recipes', bulk: 'Bulk', questions: 'FAQ' },
   },
 
+  sound: { on: 'Turn pop sound on', off: 'Turn pop sound off' },
+
   hero: {
     title: 'Makhana worth calling white gold',
     text: 'Big, light, crisp phool makhana in three sizes. Pick your packs here and send the order on WhatsApp.',
